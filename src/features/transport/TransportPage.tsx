@@ -13,6 +13,7 @@ import { exportVipCsv, exportVipPdf, exportAllCsv, exportAllPdf, exportGroupCsv,
 import { exportManifestCsv, exportManifestPdf, type ManifestLabels } from '../../lib/export/manifest';
 import PassengerTransportModal from '../coordinator/PassengerTransportModal';
 import Spinner from '../../components/ui/Spinner';
+import MovilproReservation from './MovilproReservation';
 
 type Filter = 'all' | 'vip' | 'group';
 
@@ -156,6 +157,7 @@ export default function TransportPage() {
         </select>
 
         <div className="ml-auto flex flex-wrap gap-2">
+          {import.meta.env.VITE_MOVILPRO_ENABLED === 'true' && can.managePassengers && selectedEvent && <MovilproReservation key={selectedEvent.id} event={selectedEvent} passengers={passengers} />}
           {can.managePassengers && eventId && (
             <Button variant="secondary" onClick={() => setProviderModal(true)}>{t('transport.providers')}</Button>
           )}
